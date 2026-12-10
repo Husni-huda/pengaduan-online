@@ -1,0 +1,440 @@
+
+/* =========================================
+   1. GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fa;
+    color: #263247;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+   2. SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+    background: #192957;
+    color: #fff;
+    padding: 25px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sidebar h4 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 28px;
+}
+
+.sidebar p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 16px;
+    margin-bottom: 7px;
+    color: #dce4f5;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 9px;
+    transition: .2s;
+}
+
+.sidebar a:hover {
+    background: #293e78;
+    color: #fff;
+}
+
+.sidebar a.active {
+    background: #2864e8;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* =========================================
+   3. HALAMAN ADMIN - MAIN CONTENT
+========================================= */
+
+/* Untuk halaman admin yang memakai .main-content */
+body:has(> .main-content) .main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* Untuk halaman admin yang memakai .d-flex */
+body:has(> .d-flex > aside.sidebar) > .d-flex {
+    display: flex !important;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Sidebar pada halaman flex */
+body:has(> .d-flex > aside.sidebar) > .d-flex > aside.sidebar {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 260px;
+    min-width: 260px;
+    max-width: 260px;
+    height: auto;
+    min-height: 100vh;
+    flex: 0 0 260px;
+}
+
+/* Konten halaman flex */
+body:has(> .d-flex > aside.sidebar) > .d-flex > main.flex-grow-1 {
+    flex: 1 1 0%;
+    width: calc(100% - 260px);
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 30px !important;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   4. HALAMAN PELAPOR
+========================================= */
+
+.main-content {
+    padding: 30px;
+    min-height: 100vh;
+}
+
+.page-title {
+    font-size: 27px;
+    font-weight: 700;
+    color: #1d2b4f;
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   5. CARD
+========================================= */
+
+.card {
+    background: #fff;
+    border: none !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 12px rgba(20, 35, 70, .06);
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.card h3 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1d2b4f;
+}
+
+.card h5 {
+    font-weight: 650;
+    color: #263247;
+}
+
+/* =========================================
+   6. STATISTIK
+========================================= */
+
+.stat-card {
+    background: #fff;
+    padding: 23px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(20, 35, 70, .06);
+}
+
+.stat-card p {
+    color: #78849a;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.stat-card h3 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1d2b4f;
+}
+
+/* =========================================
+   7. TABEL
+========================================= */
+
+.table-responsive {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.table {
+    width: 100%;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #f1f4f9;
+    color: #47536a;
+    font-size: 14px;
+    font-weight: 650;
+    padding: 16px;
+    border-bottom: 1px solid #e3e8f0;
+}
+
+.table tbody td {
+    padding: 15px 16px;
+    font-size: 14px;
+    color: #526078;
+    border-color: #edf0f5;
+}
+
+.table tbody tr:hover {
+    background: #f8faff;
+}
+
+/* =========================================
+   8. BADGE
+========================================= */
+
+.badge {
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   9. BUTTON
+========================================= */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: #2864e8;
+    border-color: #2864e8;
+}
+
+.btn-primary:hover {
+    background: #1d4fc2;
+    border-color: #1d4fc2;
+}
+
+.btn-danger {
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-warning {
+    background: #ffbf24;
+    border-color: #ffbf24;
+    color: #202020;
+}
+
+.btn-sm {
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+/* =========================================
+   10. FORM
+========================================= */
+
+.form-control,
+.form-select {
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2864e8;
+    box-shadow: 0 0 0 3px rgba(40, 100, 232, .12);
+}
+
+.form-label {
+    color: #39465d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Form pencarian: tombol tetap normal */
+form.row {
+    align-items: center;
+}
+
+form.row .d-flex {
+    min-height: 0;
+    height: auto;
+    align-items: center;
+}
+
+/* =========================================
+   11. ALERT
+========================================= */
+
+.alert {
+    border: none;
+    border-radius: 10px;
+    padding: 14px 17px;
+    font-size: 14px;
+}
+
+/* =========================================
+   12. MODAL
+========================================= */
+
+.modal-content {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .12);
+}
+
+.modal-header,
+.modal-footer {
+    padding: 18px 22px;
+}
+
+.modal-title {
+    font-weight: 700;
+}
+
+/* =========================================
+   13. DETAIL PENGADUAN
+========================================= */
+
+.detail-box {
+    background: #fff;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.detail-box h5 {
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.detail-box p {
+    color: #526078;
+    line-height: 1.7;
+}
+
+/* =========================================
+   14. GAMBAR
+========================================= */
+
+.preview-image {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =========================================
+   15. RESPONSIVE TABLET DAN HP
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* Sidebar halaman flex */
+    body:has(> .d-flex > aside.sidebar) > .d-flex {
+        flex-direction: column;
+    }
+
+    body:has(> .d-flex > aside.sidebar) > .d-flex > aside.sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+        min-height: auto;
+        height: auto;
+        flex-basis: auto;
+    }
+
+    body:has(> .d-flex > aside.sidebar) > .d-flex > main.flex-grow-1 {
+        width: 100%;
+        padding: 18px !important;
+    }
+
+    /* Sidebar halaman main-content */
+    body:has(> .main-content) .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+    }
+
+    body:has(> .main-content) .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .page-title {
+        font-size: 23px;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+}
+
+/* =========================================
+   16. RESPONSIVE HP KECIL
+========================================= */
+
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 14px;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 11px;
+        font-size: 12px;
+    }
+
+    .btn {
+        font-size: 12px;
+    }
+}
